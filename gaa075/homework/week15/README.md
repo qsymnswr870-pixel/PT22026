@@ -72,7 +72,7 @@ docker stop predict
 docker start predict
 ```
 
-Compare 4 and 6 hours at 85% attendance.
+At 85% attendance the estimate increased from 71.9 to 81.3 when the study time changed from 4 to 6 hours across a container restart.
 
 ![Prediction after restarting Flask](screenshots/forecast.png)
 

@@ -94,7 +94,7 @@ async function verify(page) {
     await see(title);
     await shot(name);
   }
-  compose('wordpress','wait setup');
+
   const ps="docker ps --format 'table {{.Names}}\\t{{.Image}}\\t{{.Status}}\\t{{.Ports}}'";
   const output=run(ps,'.',true);
   console.log(output);
