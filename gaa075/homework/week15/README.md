@@ -1,4 +1,4 @@
-# Week 15 · Docker and containerization
+# Exercises 1, 2, 3 and Homework 5 - gaa075
 
 **Gaara Qusai · gaa075**
 Professional Training · Yunnan University
@@ -11,7 +11,6 @@ Run each command from the indicated directory with Docker Engine and Compose v2 
 | Exercise 2 | [Campus Notes](wordpress) | [localhost:8082](http://localhost:8082) |
 | Exercise 3 | [Student directory](students) | [localhost:8083](http://localhost:8083) |
 | Homework 5 | [Study forecast](predict) | [localhost:8085](http://localhost:8085) |
-| Homework 6 | [Course planner](tasks) | [localhost:8086](http://localhost:8086) |
 
 ## Exercise 1 · Portfolio
 
@@ -29,9 +28,9 @@ docker run -d --name portfolio -p 127.0.0.1:8081:80 portfolio
 
 ![Portfolio with three projects](screenshots/portfolio.png)
 
-## Compose workflow for exercises 2–3 and homework 6
+## Compose workflow for exercises 2–3
 
-Run this sequence separately in `wordpress`, `students` and `tasks`. Add or inspect data in the browser before stopping. Refresh after startup and compare the records. The named volumes remain attached across container recreation. Avoid the volume removal option if keeping data.
+Run this sequence separately in `wordpress` and `students`. Add or inspect data in the browser before stopping. Refresh after startup and compare the records. The named volumes remain attached across container recreation. Avoid the volume removal option if keeping data.
 
 ```sh
 docker compose up -d --build
@@ -76,22 +75,7 @@ At 85% attendance the estimate increased from 71.9 to 81.3 when the study time c
 
 ![Prediction after restarting Flask](screenshots/forecast.png)
 
-## Homework 6 · Course planner
-
-Nginx serves the frontend and proxies calls to `backend:5000`. Flask connects to `db` on the campus network. Only the frontend publishes a host port, configurable with WEB_PORT. MySQL stores the task list in a named volume.
-
-| Method | Endpoint | Operation |
-| --- | --- | --- |
-| GET | /api/tasks | List all tasks |
-| POST | /api/tasks | Add a task with `{"title":"Test the API"}` |
-| PATCH | /api/tasks/1 | Change completion with `{"done":true}` |
-| DELETE | /api/tasks/1 | Remove a task |
-
-![Three tasks and one completion after recreation](screenshots/tasks.png)
-
 ## Verification
-
-[Successful Docker and Chrome run](https://github.com/qsymnswr870-pixel/PT22026/actions/runs/49538063481)
 
 [Browser checks](verify.cjs) use Playwright and Chrome on a fresh Linux Docker host. Use an empty test environment with unused ports, image names, containers and volumes. Run `npm install --no-save playwright` and `node verify.cjs` in this directory. The script leaves the applications running. The container image below displays the command output captured during the run.
 
