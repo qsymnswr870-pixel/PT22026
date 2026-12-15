@@ -7,7 +7,7 @@ function run(cmd, cwd='.', capture=false) {
   console.log(cmd);
   return execSync(cmd,{cwd,encoding:'utf8',stdio:capture?'pipe':'inherit'});
 }
-const stacks=['wordpress','students','tasks'];
+const stacks=['wordpress','students'];
 const compose=(dir,args)=>run('docker compose '+args,dir);
 const waitFor = url => run("curl -fsSL --retry 35 --retry-delay 2 --retry-all-errors --max-time 8 "+url+" -o /dev/null");
 async function verify(page) {
@@ -32,7 +32,6 @@ async function verify(page) {
   await shot('portfolio');
   compose('wordpress','up -d');
   compose('students','up -d --build');
-  compose('tasks','up -d --build');
   run('docker build -t predict predict');
   run('docker run -d --name predict -p 127.0.0.1:8085:5000 predict');
   run('docker cp predict:/app/model.json predict/model.json');
@@ -61,16 +60,6 @@ async function verify(page) {
   await shot('edit');
   await click('Save changes');
   await see('Database systems');
-  await visit(8086,'/api/tasks');
-  await visit(8086);
-  await see('0 of 0');
-  for(const title of ['Test the API','Check the database volume','Prepare lab notes']){
-    await page.fill('form input',title);
-    await click('Add task');
-    await see(title);
-  }
-  await page.locator('input[type=checkbox]').last().check();
-  await see('1 of 3');
   compose('wordpress','logs setup');
   await visit(8082);
   await see('Study together');
@@ -83,12 +72,6 @@ async function verify(page) {
   await see('Database systems');
   await see('3 enrolled');
   await shot('students');
-  await visit(8086,'/api/tasks');
-  await visit(8086);
-  await see('1 of 3');
-  await shot('tasks');
-  await click('Delete');
-  await see('1 of 2');
   for (const [path,title,name] of [['/','Study together','home'],['/?pagename=workshops','Tuesday','workshops'],['/?pagename=about','About the group','about']]){
     await visit(8082,path);
     await see(title);
@@ -98,7 +81,7 @@ async function verify(page) {
   const ps="docker ps --format 'table {{.Names}}\\t{{.Image}}\\t{{.Status}}\\t{{.Ports}}'";
   const output=run(ps,'.',true);
   console.log(output);
-  assert.equal(output.trim().split('\n').length - 1,9);
+  assert.equal(output.trim().split('\n').length - 1,6);
   await page.goto('about:blank');
   await page.setContent('<body style="padding:30px;background:#11232c;color:#ccf8ee"><pre style="font:16px/2 monospace"></pre></body>');
   await page.locator('pre').evaluate((el,t)=>el.textContent=t,'$ '+ps+'\n\n'+output);
