@@ -91,6 +91,8 @@ Nginx serves the frontend and proxies calls to `backend:5000`. Flask connects to
 
 ## Verification
 
+[Successful Docker and Chrome run](https://github.com/qsymnswr870-pixel/PT22026/actions/runs/49538063481)
+
 [Browser checks](verify.cjs) use Playwright and Chrome on a fresh Linux Docker host. Use an empty test environment with unused ports, image names, containers and volumes. Run `npm install --no-save playwright` and `node verify.cjs` in this directory. The script leaves the applications running. The container image below displays the command output captured during the run.
 
 ![Running Docker containers](screenshots/containers.png)
