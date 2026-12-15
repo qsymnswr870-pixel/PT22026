@@ -94,10 +94,11 @@ async function verify(page) {
     await see(title);
     await shot(name);
   }
+  compose('wordpress','wait setup');
   const ps="docker ps --format 'table {{.Names}}\\t{{.Image}}\\t{{.Status}}\\t{{.Ports}}'";
   const output=run(ps,'.',true);
   console.log(output);
-  assert.equal(output.trim().split('\n').length,9);
+  assert.equal(output.trim().split('\n').length - 1,9);
   await page.goto('about:blank');
   await page.setContent('<body style="padding:30px;background:#11232c;color:#ccf8ee"><pre style="font:16px/2 monospace"></pre></body>');
   await page.locator('pre').evaluate((el,t)=>el.textContent=t,'$ '+ps+'\n\n'+output);
