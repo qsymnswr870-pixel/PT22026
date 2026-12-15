@@ -1,0 +1,23 @@
+name: Week 15 Docker verification
+on:
+  push:
+    branches: [verify-week15]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - working-directory: gaa075/week15
+        run: |
+          npm install --no-save playwright
+          node verify.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evidence
+          path: |
+            gaa075/week15/screenshots
+            gaa075/week15/predict/model.json
